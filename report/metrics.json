@@ -1,0 +1,326 @@
+{
+  "title": "E-commerce intelligence",
+  "color": "#923f21",
+  "label": "MADHAV   /   Synthetic orders",
+  "subtitle": "Order activity through 2025-12-31 \u00b7 Recency, frequency and monetary value by segment.",
+  "cards": [
+    [
+      "Orders",
+      "1,800"
+    ],
+    [
+      "Customers",
+      "473"
+    ],
+    [
+      "Repeat buyers",
+      "86.5%"
+    ],
+    [
+      "Mean order \u00b7 INR",
+      "9,657"
+    ]
+  ],
+  "charts": [
+    [
+      "Customer segments",
+      "Distinct buyers \u00b7 inactive takes priority",
+      [
+        [
+          "High value",
+          99
+        ],
+        [
+          "Inactive",
+          176
+        ],
+        [
+          "Repeat",
+          178
+        ],
+        [
+          "Single purchase",
+          20
+        ]
+      ]
+    ],
+    [
+      "Top products",
+      "Gross sales \u00b7 INR",
+      [
+        [
+          "Printer",
+          6357600.0
+        ],
+        [
+          "Desk",
+          4472700.0
+        ],
+        [
+          "Chair",
+          3964300.0
+        ],
+        [
+          "Lamp",
+          1099200.0
+        ],
+        [
+          "T-shirt",
+          538200.0
+        ],
+        [
+          "Paper",
+          443520.0
+        ]
+      ]
+    ]
+  ],
+  "tables": [
+    [
+      "Basket rules",
+      [
+        "Product",
+        "Also bought",
+        "Orders",
+        "Support %",
+        "Confidence %",
+        "Lift"
+      ],
+      [
+        [
+          "Paper",
+          "Printer",
+          318,
+          17.67,
+          46.7,
+          1.941
+        ],
+        [
+          "Printer",
+          "Paper",
+          318,
+          17.67,
+          73.44,
+          1.941
+        ],
+        [
+          "Chair",
+          "Desk",
+          303,
+          16.83,
+          44.43,
+          1.86
+        ],
+        [
+          "Desk",
+          "Chair",
+          303,
+          16.83,
+          70.47,
+          1.86
+        ],
+        [
+          "Desk",
+          "Printer",
+          94,
+          5.22,
+          21.86,
+          0.909
+        ],
+        [
+          "Printer",
+          "Desk",
+          94,
+          5.22,
+          21.71,
+          0.909
+        ],
+        [
+          "Notebook",
+          "Scarf",
+          115,
+          6.39,
+          24.01,
+          0.866
+        ],
+        [
+          "Scarf",
+          "Notebook",
+          115,
+          6.39,
+          23.05,
+          0.866
+        ],
+        [
+          "Chair",
+          "Notebook",
+          153,
+          8.5,
+          22.43,
+          0.843
+        ],
+        [
+          "Notebook",
+          "Chair",
+          153,
+          8.5,
+          31.94,
+          0.843
+        ],
+        [
+          "Desk",
+          "Paper",
+          137,
+          7.61,
+          31.86,
+          0.842
+        ],
+        [
+          "Paper",
+          "Desk",
+          137,
+          7.61,
+          20.12,
+          0.842
+        ]
+      ]
+    ],
+    [
+      "Customer cohorts",
+      [
+        "First month",
+        "Customers",
+        "M+1 %",
+        "M+2 %",
+        "M+3 %"
+      ],
+      [
+        [
+          "2025-01",
+          117,
+          34.2,
+          34.2,
+          27.4
+        ],
+        [
+          "2025-02",
+          70,
+          27.1,
+          25.7,
+          24.3
+        ],
+        [
+          "2025-03",
+          78,
+          24.4,
+          21.8,
+          25.6
+        ],
+        [
+          "2025-04",
+          51,
+          39.2,
+          13.7,
+          19.6
+        ],
+        [
+          "2025-05",
+          35,
+          28.6,
+          31.4,
+          28.6
+        ],
+        [
+          "2025-06",
+          29,
+          17.2,
+          20.7,
+          20.7
+        ],
+        [
+          "2025-07",
+          25,
+          20.0,
+          4.0,
+          20.0
+        ],
+        [
+          "2025-08",
+          21,
+          9.5,
+          9.5,
+          19.0
+        ],
+        [
+          "2025-09",
+          21,
+          28.6,
+          14.3,
+          33.3
+        ],
+        [
+          "2025-10",
+          10,
+          10.0,
+          20.0,
+          "\u2014"
+        ],
+        [
+          "2025-11",
+          9,
+          22.2,
+          "\u2014",
+          "\u2014"
+        ],
+        [
+          "2025-12",
+          7,
+          "\u2014",
+          "\u2014",
+          "\u2014"
+        ]
+      ]
+    ],
+    [
+      "RFM segments",
+      [
+        "Segment",
+        "Buyers",
+        "Median days",
+        "Mean orders",
+        "Sales (INR)"
+      ],
+      [
+        [
+          "High value",
+          99,
+          30.0,
+          7.01,
+          8167850.0
+        ],
+        [
+          "Inactive",
+          176,
+          163.5,
+          2.61,
+          4400320.0
+        ],
+        [
+          "Repeat",
+          178,
+          31.5,
+          3.52,
+          4574660.0
+        ],
+        [
+          "Single purchase",
+          20,
+          47.5,
+          1.0,
+          240290.0
+        ]
+      ]
+    ]
+  ],
+  "note": "Synthetic demonstration. Pairings are deliberately simulated. Lift measures co-occurrence. A dash indicates a future cohort month."
+}

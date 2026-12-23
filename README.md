@@ -1,12 +1,85 @@
 <div align="center">
 
-# Madhav Shop · Quarterly performance
+# Madhav · E-commerce intelligence
 
-Track sales mix, payment preferences and monthly profitability across four quarters.
+Explore customer segments, repeat purchases and product pairings in a reproducible order-level demo.
 
-![Power BI](https://img.shields.io/badge/Power%20BI-103350?style=flat-square) ![E-commerce](https://img.shields.io/badge/E--commerce-007F83?style=flat-square) ![Quarterly analysis](https://img.shields.io/badge/Quarterly%20analysis-4656A0?style=flat-square)
+![Python](https://img.shields.io/badge/Python-103350?style=flat-square) ![RFM](https://img.shields.io/badge/RFM-007F83?style=flat-square) ![Cohort retention](https://img.shields.io/badge/Cohort%20retention-4656A0?style=flat-square) ![Basket analysis](https://img.shields.io/badge/Basket%20analysis-30566A?style=flat-square)
 
 </div>
+
+[Report source](report/index.html) · [Metrics JSON](report/metrics.json) · [Reproduce](#reproduce) · [Power BI archive](#power-bi-archive)
+
+![Dashboard generated from the included analysis](report/preview.png)
+
+## Results · synthetic orders
+
+The included generator produces **1,800 orders from 473 customers**. About **86.5%** placed multiple orders. These are simulated results. The original Madhav quarterly exports are preserved below.
+
+| Segment | Buyers | Assignment rule |
+|---|---:|---|
+| Inactive | 176 | More than 90 days since last order, overriding other rules |
+| High value | 99 | Active, at least three orders and spend at or above the overall 75th percentile |
+| Repeat | 178 | Other active buyers with multiple orders |
+| Single purchase | 20 | Remaining active buyers |
+
+```mermaid
+flowchart LR
+ A[Seeded demo or CSV] --> B[Validate order lines]
+ B --> C[Customer RFM]
+ B --> D[Monthly cohorts]
+ B --> E[Distinct baskets]
+ E --> F[Support confidence lift]
+```
+
+### Reading the results
+
+- **RFM** measures days since last purchase at the dataset cutoff, distinct orders and gross sales per customer.
+- **Retention** measures the share of a first-purchase cohort buying again in each of the following three months. Future months show a dash. Partial months may understate activity.
+- **Basket analysis** counts each pair once per order. Support measures the share of all orders containing both products. Confidence measures the share of orders with the first product that also contain the second. Lift divides confidence by the second product's overall frequency.
+- The report displays up to 12 directional rules with at least five shared orders. Paper and printer appeared together 318 times with lift 1.941. The generator deliberately introduces this relationship.
+
+### Bring your own order lines
+
+```bash
+python -m analytics --source /path/to/orders.csv --output local-report
+```
+
+```csv
+order_id,customer_id,date,product,quantity,unit_price
+A01,C01,2025-01-04,Notebook,2,120
+A01,C01,2025-01-04,Paper,1,320
+A02,C01,2025-02-09,Paper,2,320
+```
+
+Use pseudonymous customer IDs, ISO dates, positive integer quantities and positive INR prices. Consolidate each product to one line per order. Each order must have one buyer and date. Baskets are capped at 100 distinct products. Exclude returns and refunds. Gross sales omit taxes, shipping and discounts unless reflected in price. Keep private inputs outside the repository.
+
+## Reproduce
+
+Download the repository and open **report/index.html** in a browser for the interactive tables. The report is self-contained. To regenerate it, use Python 3.12 from the repository root.
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m unittest -v
+python -m analytics
+```
+
+On Windows PowerShell activate with `.venv\\Scripts\\Activate.ps1`. Use `--output local-report` to preserve the committed results.
+
+| File | Role |
+|---|---|
+| [analytics/model.py](analytics/model.py) | Validation, calculations and aggregate output |
+| [analytics/__main__.py](analytics/__main__.py) | Command-line report builder |
+| [analytics/dashboard.html](analytics/dashboard.html) | Responsive Jinja template with local table controls |
+| [test_analysis.py](test_analysis.py) | Basket math, segmentation totals and invalid orders |
+| [GitHub Actions](.github/workflows/checks.yml) | Run tests and upload a rebuilt report on pushes and pull requests |
+
+## Power BI archive
+
+<details>
+<summary>Original dashboards, source notes and interpretation</summary>
 
 [Annual overview](Madhav%20Shop%20Final.pdf) · [Quarterly gallery](#quarterly-gallery) · [Source notes](#source-notes)
 
@@ -48,3 +121,5 @@ This is a proposed model for a rebuild. Start with a unique order-line key. Conn
 ## Source notes
 
 The five linked PDFs preserve the overview and four quarters. The original Power BI model and order-level source are absent. [Financial Analytics data.csv](Financial%20Analytics%20data.csv) contains company market capitalization and quarterly sales. It cannot reproduce the shop reports. The observations here come from the original report notes.
+
+</details>
